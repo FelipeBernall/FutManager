@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 public class CreateStadiumService {
 
     private final StadiumRepository stadiumRepository;
+    private final StadiumMapper stadiumMapper;
 
     public StadiumResponse execute(CreateStadiumRequest request){
         Stadium savedStadium = stadiumRepository.save(StadiumMapper.toStadium(request));
