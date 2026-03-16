@@ -1,6 +1,8 @@
 package dev.felipe.futmanager.service;
 
 import dev.felipe.futmanager.controller.response.StadiumResponse;
+import dev.felipe.futmanager.entity.Stadium;
+import dev.felipe.futmanager.exceptions.ResourceNotFoundException;
 import dev.felipe.futmanager.repository.StadiumRepository;
 import lombok.RequiredArgsConstructor;
 import dev.felipe.futmanager.mapper.StadiumMapper;
@@ -21,8 +23,9 @@ public class FindStadiumService {
                 .map(stadiumMapper::toStadiumResponse);
     }
 
-    public static void main(String[] args) {
-
+    public Stadium findById (Long id){
+        return stadiumRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Estádio não encontrado com o ID: " + id));
     }
 
 }
