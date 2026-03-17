@@ -7,6 +7,7 @@ import dev.felipe.futmanager.entity.Club;
 import dev.felipe.futmanager.mapper.ClubMapper;
 import dev.felipe.futmanager.service.CreateClubService;
 import dev.felipe.futmanager.service.FindClubService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -37,7 +38,7 @@ public class ClubController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ClubDetailResponse create(@RequestBody CreateClubRequest request){
+    public ClubDetailResponse create(@Valid @RequestBody CreateClubRequest request){
         return createClubService.execute(request);
     }
 

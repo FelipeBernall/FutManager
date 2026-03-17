@@ -4,6 +4,7 @@ import dev.felipe.futmanager.controller.request.CreateStadiumRequest;
 import dev.felipe.futmanager.controller.response.StadiumResponse;
 import dev.felipe.futmanager.entity.Stadium;
 import dev.felipe.futmanager.service.CreateStadiumService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
@@ -27,7 +28,7 @@ public class StadiumController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public StadiumResponse create(@RequestBody CreateStadiumRequest request) {
+    public StadiumResponse create(@Valid @RequestBody CreateStadiumRequest request) {
         return createStadiumService.execute(request);
     }
 }
