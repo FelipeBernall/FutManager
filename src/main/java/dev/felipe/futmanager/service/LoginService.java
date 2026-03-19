@@ -1,0 +1,61 @@
+package dev.felipe.futmanager.service;
+
+
+import dev.felipe.futmanager.controller.request.LoginRequest;
+import dev.felipe.futmanager.controller.response.LoginResponse;
+import dev.felipe.futmanager.entity.Scope;
+import dev.felipe.futmanager.entity.User;
+import dev.felipe.futmanager.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.jwt.JwtClaimsSet;
+import org.springframework.security.oauth2.jwt.JwtEncoder;
+import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
+import org.springframework.stereotype.Service;
+
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+@RequiredArgsConstructor
+public class LoginService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtEncoder jwtEncoder;
+
+    public LoginResponse login(LoginRequest request) {
+        Optional<User> optUser = userRepository.findByEmail(request.getEmail());
+
+        if(optUser.isEmpty() || !isPasswordCorrect(request.getPassword(), optUser.get().getPassword())) {
+            throw new RuntimeException("Credenciais inválidas");
+        }
+
+        User savedUser = optUser.get();
+        List<String> scopes = savedUser.getScopes().stream()
+                .map(Scope::getName)
+                .toList();
+        Long expiresIn = 600L;
+
+        JwtClaimsSet jwt = JwtClaimsSet.builder()
+                .issuer("futmanager-api")
+                .subject(savedUser.getName())
+                .expiresAt(Instant.now().plusSeconds(expiresIn))
+                .claim("email", savedUser.getEmail())
+                .claim("scopes", scopes)
+                .build();
+
+        String token = jwtEncoder.encode(JwtEncoderParameters.from(jwt)).getTokenValue();
+
+        return LoginResponse.builder()
+                .acessToken(token)
+                .expiresIn(expiresIn)
+                .build();
+
+    }
+
+    private boolean isPasswordCorrect(String password, String savedPassword) {
+        return passwordEncoder.matches(password, savedPassword);
+    }
+}
