@@ -43,7 +43,7 @@ public class LoginService {
                 .subject(savedUser.getName())
                 .expiresAt(Instant.now().plusSeconds(expiresIn))
                 .claim("email", savedUser.getEmail())
-                .claim("scopes", scopes)
+                .claim("scope", scopes)
                 .build();
 
         String token = jwtEncoder.encode(JwtEncoderParameters.from(jwt)).getTokenValue();

@@ -1,5 +1,7 @@
 package dev.felipe.futmanager.controller;
 
+import dev.felipe.futmanager.config.security.annotations.CanReadPlayer;
+import dev.felipe.futmanager.config.security.annotations.CanWritePlayer;
 import dev.felipe.futmanager.controller.request.CreatePlayerRequest;
 import dev.felipe.futmanager.controller.response.PlayerDetailResponse;
 import dev.felipe.futmanager.controller.response.PlayerResponse;
@@ -20,18 +22,21 @@ public class PlayerController {
     private final FindPlayerService findPlayerService;
     private final CreatePlayerService createPlayerService;
 
+    @CanReadPlayer
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<PlayerResponse> findAll(Pageable pageable) {
         return findPlayerService.findAll(pageable);
     }
 
+    @CanReadPlayer
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public PlayerDetailResponse findById(@PathVariable Long id) {
         return findPlayerService.findById(id);
     }
 
+    @CanWritePlayer
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public PlayerResponse create(@Valid @RequestBody CreatePlayerRequest request) {

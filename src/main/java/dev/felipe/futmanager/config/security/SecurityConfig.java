@@ -1,4 +1,4 @@
-package dev.felipe.futmanager.config;
+package dev.felipe.futmanager.config.security;
 
 import com.nimbusds.jose.jwk.JWK;
 import com.nimbusds.jose.jwk.JWKSet;

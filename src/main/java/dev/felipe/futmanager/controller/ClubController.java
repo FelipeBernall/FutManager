@@ -1,5 +1,7 @@
 package dev.felipe.futmanager.controller;
 
+import dev.felipe.futmanager.config.security.annotations.CanReadClub;
+import dev.felipe.futmanager.config.security.annotations.CanWriteClub;
 import dev.felipe.futmanager.controller.request.CreateClubRequest;
 import dev.felipe.futmanager.controller.response.ClubDetailResponse;
 import dev.felipe.futmanager.controller.response.ClubResponse;
@@ -28,12 +30,14 @@ public class ClubController {
     private final CreateClubService createClubService;
     private final ClubMapper clubMapper;
 
+    @CanReadClub
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<ClubResponse> findAll(Pageable pageable){
         return findClubService.findAll(pageable);
     }
 
+    @CanReadClub
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public ClubDetailResponse findById(@PathVariable Long id){
@@ -41,12 +45,14 @@ public class ClubController {
         return clubMapper.toClubDetailResponse(club);
     }
 
+    @CanWriteClub
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ClubDetailResponse create(@Valid @RequestBody CreateClubRequest request){
         return createClubService.execute(request);
     }
 
+    @CanReadClub
     @GetMapping("/{id}/players")
     @ResponseStatus(HttpStatus.OK)
     public List<PlayerResponse> findPlayersByClubId(@PathVariable Long id) {
