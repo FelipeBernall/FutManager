@@ -1,6 +1,7 @@
 package dev.felipe.futmanager.service;
 
 import dev.felipe.futmanager.entity.Scope;
+import dev.felipe.futmanager.exceptions.ResourceNotFoundException;
 import dev.felipe.futmanager.repository.ScopeRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -13,7 +14,7 @@ public class FindScopeService {
 
     public Scope findById(Long id) {
         return scopeRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Permissão não encontrada"));
+                .orElseThrow(() -> new ResourceNotFoundException("Permissão não encontrada"));
     }
 
 }

@@ -7,6 +7,7 @@ import dev.felipe.futmanager.entity.Scope;
 import dev.felipe.futmanager.entity.User;
 import dev.felipe.futmanager.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
@@ -29,7 +30,7 @@ public class LoginService {
         Optional<User> optUser = userRepository.findByEmail(request.getEmail());
 
         if(optUser.isEmpty() || !isPasswordCorrect(request.getPassword(), optUser.get().getPassword())) {
-            throw new RuntimeException("Credenciais inválidas");
+            throw new BadCredentialsException("Credenciais inválidas");
         }
 
         User savedUser = optUser.get();
