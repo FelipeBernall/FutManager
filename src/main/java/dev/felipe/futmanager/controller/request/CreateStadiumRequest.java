@@ -1,11 +1,9 @@
 package dev.felipe.futmanager.controller.request;
 
 import jakarta.validation.constraints.NotBlank;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
+@Builder
 @Getter
 @Setter
 @NoArgsConstructor
@@ -17,6 +15,6 @@ public class CreateStadiumRequest {
     @NotBlank
     private String city;
     private Integer capacity;
-    private String urlImage;
+    private String urlImg;
 
 }

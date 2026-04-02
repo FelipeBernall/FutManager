@@ -13,5 +13,5 @@ public class PlayerResponse {
     private String position;
     private int shirtNumber;
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private String urlImage;
+    private String urlImg;
 }

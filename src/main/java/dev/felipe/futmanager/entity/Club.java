@@ -22,7 +22,7 @@ public class Club {
     private LocalDate founded;
 
     @Column(name = "url_img")
-    private String urlImage;
+    private String urlImg;
 
     @OneToOne
     @JoinColumn(name = "stadium_id")

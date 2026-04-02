@@ -7,12 +7,14 @@ import dev.felipe.futmanager.entity.User;
 import dev.felipe.futmanager.exceptions.ResourceAlreadyExistsException;
 import dev.felipe.futmanager.mapper.UserMapper;
 import dev.felipe.futmanager.repository.UserRepository;
+import lombok.Builder;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Builder
 @Service
 @RequiredArgsConstructor
 public class CreateUserService {

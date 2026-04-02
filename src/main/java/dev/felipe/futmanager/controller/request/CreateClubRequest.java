@@ -2,13 +2,11 @@ package dev.felipe.futmanager.controller.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDate;
 
+@Builder
 @Getter
 @Setter
 @NoArgsConstructor
@@ -19,6 +17,6 @@ public class CreateClubRequest {
     private String name;
     @NotNull
     private LocalDate founded;
-    private String urlImage;
+    private String urlImg;
     private Long stadiumId;
 }

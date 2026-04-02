@@ -18,5 +18,5 @@ public class StadiumResponse {
     private String city;
     private Integer capacity;
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private String urlImage;
+    private String urlImg;
 }

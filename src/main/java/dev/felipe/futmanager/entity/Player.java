@@ -24,7 +24,7 @@ public class Player {
     private Integer shirtNumber;
 
     @Column(name = "url_img")
-    private String urlImage;
+    private String urlImg;
 
     @ManyToOne
     @JoinColumn(name = "club_id")
